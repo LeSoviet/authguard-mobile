@@ -71,12 +71,17 @@ Not verified here (needs the phone):
 
 ### Reaching the API from the phone (Windows)
 
-`uvicorn --host 0.0.0.0` is usually enough once Windows Firewall allows the Python
-interpreter (profile Private **and** Public when the network is marked Public). Without
-that permission the phone gets a connection error while `/api/me` still answers on the
-desktop.
+The API binds `127.0.0.1` by default. Expose it on the LAN from the other repo:
 
-If Python stays blocked (no admin rights to add the rule), this repo ships a dev-only Node
+```powershell
+$env:HOST = "0.0.0.0"; npm run start
+```
+
+and allow Python for the current network when Windows Firewall asks (Private **and**
+Public when the network is marked Public). Then the phone can use
+`http://<LAN-IP>:8000`.
+
+If Python stays blocked and you cannot add the rule, this repo ships a dev-only Node
 proxy: Metro already runs on Node and is allowed, so the proxy reaches the phone where
 Python cannot.
 
@@ -156,11 +161,8 @@ deterministic code, not a model.
 | `npm run dev` | **Web** (`node scripts/serve.mjs web` → `next dev`) | 3000 |
 
 So `start` is the backend and `dev` is the frontend; the names are the opposite of
-the usual convention. Both bind loopback, which the phone cannot reach. Two options:
-
-- run the API on the LAN: `uv run uvicorn app.main:app --host 0.0.0.0 --port 8000`
-  from `api/` (needs the Windows firewall to allow Python), or
-- keep `npm start` and use `npm run api:proxy` here (Node is already allowed).
+the usual convention. Both bind loopback unless `HOST` is set, so the phone cannot
+reach the API by default; start it with `HOST=0.0.0.0` (see above) or use the Node proxy.
 
 Proposed aliases for that repo, if its owner wants them (not applied from this repo):
 

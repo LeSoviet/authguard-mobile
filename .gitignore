@@ -41,3 +41,13 @@ coverage/
 # generated native folders
 /ios
 /android
+.playwright-mcp/console-2026-11-29T22-26-25-871Z.log
+.playwright-mcp/console-2026-11-29T22-28-38-668Z.log
+.playwright-mcp/page-2026-11-29T22-26-26-259Z.yml
+.playwright-mcp/page-2026-11-29T22-26-44-484Z.yml
+.playwright-mcp/page-2026-11-29T22-26-48-574Z.yml
+.playwright-mcp/page-2026-11-29T22-27-24-049Z.yml
+.playwright-mcp/page-2026-11-29T22-27-26-095Z.yml
+.playwright-mcp/page-2026-11-29T22-28-39-111Z.yml
+.playwright-mcp/page-2026-11-29T22-28-39-218Z.yml
+.playwright-mcp/page-2026-11-29T22-28-48-821Z.png

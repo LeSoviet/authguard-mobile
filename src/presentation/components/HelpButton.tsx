@@ -18,32 +18,12 @@ const SECTIONS: Section[] = [
     body: "It tells you whether a therapy session fits the signed authorization, before you run it. The API reads the letter and applies the payer rules. This app asks and shows the answer.",
   },
   {
-    title: "The three answers",
-    body: "Fits: inside the approved units. With warning: you can run it, but something needs attention. Blocked: do not run it as it is; the reason is listed with a rule code.",
+    title: "The answers",
+    body: "Yes, up to some minutes: run it and save it. Not today: either another day fits, or the office has to fix the approval. Unverified: nothing is allowed until a check goes through.",
   },
   {
     title: "Setup",
-    body: "Reads the synthetic letter once and shows every value with its quote. Confirm what the API could not verify, then approve. The approval is saved on this device.",
-  },
-  {
-    title: "My day",
-    body: "Your demo patients, the extraction quota and the sessions you planned or saved.",
-  },
-  {
-    title: "Before the session",
-    body: "Checks 60, 90, 120 and 150 minutes against the sessions already saved, and marks the longest one that fits.",
-  },
-  {
-    title: "Find another day",
-    body: "Appears when this week's units are used up. It checks the same session next week and can add it to your plan.",
-  },
-  {
-    title: "Close the session",
-    body: "Records the supervisor and the signed note, runs the final check, and saves the session only when it is not blocked.",
-  },
-  {
-    title: "Office codes",
-    body: "Each answer carries a small R0-R8 reference for the office. You only need the sentence above it.",
+    body: "Reads the letter once and asks you to confirm anything unclear, then approves it. After that the phone just asks and shows.",
   },
 ];
 

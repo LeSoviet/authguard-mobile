@@ -16,8 +16,8 @@ export function isAllowed(row: CheckRowResult): boolean {
 }
 
 /** Longest duration that fits, or null when nothing fits. */
-export function longestAllowed(evaluations: DurationEvaluation[]): number | null {
-  let best: number | null = null;
+export function longestAllowed(evaluations: DurationEvaluation[]): DurationOption | null {
+  let best: DurationOption | null = null;
   for (const evaluation of evaluations) {
     if (isAllowed(evaluation.row) && (best === null || evaluation.minutes > best)) {
       best = evaluation.minutes;

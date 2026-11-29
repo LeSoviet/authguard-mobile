@@ -3,10 +3,9 @@ import type { ReactElement } from "react";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
 import { FakeAuthGuardGateway, InMemoryLocalStore } from "@/application/testing/fakes";
-import { AnotherDayScreen } from "@/presentation/screens/AnotherDayScreen";
-import { CloseSessionScreen } from "@/presentation/screens/CloseSessionScreen";
+import { AnswerScreen } from "@/presentation/screens/AnswerScreen";
+import { MyDayScreen } from "@/presentation/screens/MyDayScreen";
 import { ResetScreen } from "@/presentation/screens/ResetScreen";
-import { SessionCheckScreen } from "@/presentation/screens/SessionCheckScreen";
 import { AppProvider } from "@/presentation/composition/AppProvider";
 import { createContainer } from "@/presentation/composition/container";
 import { makeRow, makeRun } from "@/testing/fixtures";
@@ -51,33 +50,24 @@ function gatewayWithRun(): FakeAuthGuardGateway {
 }
 
 describe("screen smoke tests", () => {
-  it("renders Before the session with every duration checked", async () => {
-    await renderWithApp(<SessionCheckScreen />, gatewayWithRun());
+  it("renders Today with both patients", async () => {
+    await renderWithApp(<MyDayScreen />, gatewayWithRun());
 
-    expect(await screen.findByText("Before the session")).toBeOnTheScreen();
+    expect(await screen.findByText("Today")).toBeOnTheScreen();
     await waitFor(() => {
-      expect(screen.getByText("150 min")).toBeOnTheScreen();
+      expect(screen.getByText("Patient PT-1001")).toBeOnTheScreen();
     });
-    expect(screen.getAllByText("Fits").length).toBe(4);
-    expect(screen.getByText("150 min is the longest that fits")).toBeOnTheScreen();
+    expect(screen.getByText("Patient PT-3001")).toBeOnTheScreen();
   });
 
-  it("renders Find another day and offers the planned list", async () => {
-    await renderWithApp(<AnotherDayScreen />, gatewayWithRun());
+  it("renders one verdict instead of one card per duration", async () => {
+    await renderWithApp(<AnswerScreen />, gatewayWithRun());
 
-    expect(await screen.findByText("Find another day")).toBeOnTheScreen();
+    expect(await screen.findByText("Today's answer")).toBeOnTheScreen();
     await waitFor(() => {
-      expect(screen.getByText("Add to planned")).toBeOnTheScreen();
+      expect(screen.getByText("Yes — up to 150 min today.")).toBeOnTheScreen();
     });
-  });
-
-  it("renders Close the session with its inputs", async () => {
-    await renderWithApp(<CloseSessionScreen />, gatewayWithRun());
-
-    expect(await screen.findByText("Close the session")).toBeOnTheScreen();
-    expect(screen.getByLabelText("Supervisor reference")).toBeOnTheScreen();
-    expect(screen.getByLabelText("Session note signed")).toBeOnTheScreen();
-    expect(screen.getByText("Run the final check")).toBeOnTheScreen();
+    expect(screen.queryByText("150 min is the longest that fits")).toBeNull();
   });
 
   it("renders Reset demo", async () => {

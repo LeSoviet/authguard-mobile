@@ -23,8 +23,8 @@ describe("HelpButton", () => {
     await user.press(screen.getByLabelText("Help"));
 
     expect(await screen.findByText("How this works")).toBeOnTheScreen();
-    expect(screen.getByText("The three answers")).toBeOnTheScreen();
-    expect(screen.getByText("Close the session")).toBeOnTheScreen();
+    expect(screen.getByText("The answers")).toBeOnTheScreen();
+    expect(screen.getByText("Setup")).toBeOnTheScreen();
 
     await user.press(screen.getByLabelText("Close help"));
 

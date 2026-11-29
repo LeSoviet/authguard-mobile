@@ -30,7 +30,7 @@ function renderScreen(gateway: FakeAuthGuardGateway, store: InMemoryLocalStore) 
 }
 
 describe("MyDayScreen", () => {
-  it("shows the demo date, the plan quota and both patients", async () => {
+  it("asks for the letter first, then offers both patients", async () => {
     const gateway = new FakeAuthGuardGateway();
     gateway.workspace = { workspaceId: "ws-1", plan: "free", usage: 2, limit: 20 };
 
@@ -39,13 +39,12 @@ describe("MyDayScreen", () => {
     await waitFor(() => {
       expect(screen.getByText("Tuesday 10 November 2026")).toBeOnTheScreen();
     });
-    expect(screen.getByText("2 of 20 letter extractions used")).toBeOnTheScreen();
+    expect(screen.getByText("First, approve the letter")).toBeOnTheScreen();
     expect(screen.getByText("Patient PT-1001")).toBeOnTheScreen();
     expect(screen.getByText("Patient PT-3001")).toBeOnTheScreen();
-    expect(screen.getByText("Approve the letter")).toBeOnTheScreen();
   });
 
-  it("shows the saved authorization instead of the setup prompt", async () => {
+  it("shows both patients once the letter is approved", async () => {
     const gateway = new FakeAuthGuardGateway();
     gateway.draft = makeDraft();
     const store = new InMemoryLocalStore();
@@ -62,9 +61,10 @@ describe("MyDayScreen", () => {
     await renderScreen(gateway, store);
 
     await waitFor(() => {
-      expect(screen.getByText("Signed approval")).toBeOnTheScreen();
+      expect(screen.getByText("Patient PT-1001")).toBeOnTheScreen();
     });
-    expect(screen.queryByText("Approve the letter")).toBeNull();
+    expect(screen.getByText("Patient PT-3001")).toBeOnTheScreen();
+    expect(screen.queryByText("First, approve the letter")).toBeNull();
   });
 
   it("drops a saved authorization the workspace no longer knows", async () => {
@@ -88,7 +88,7 @@ describe("MyDayScreen", () => {
         screen.getByText("The saved authorization is gone. Run the setup again to approve it."),
       ).toBeOnTheScreen();
     });
-    expect(screen.getByText("Approve the letter")).toBeOnTheScreen();
+    expect(screen.getByText("First, approve the letter")).toBeOnTheScreen();
     expect(store.state.setup).toBeNull();
   });
 

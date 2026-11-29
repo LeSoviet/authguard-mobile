@@ -1,5 +1,5 @@
-import { SessionCheckScreen } from "@/presentation/screens/SessionCheckScreen";
+import { AnswerScreen } from "@/presentation/screens/AnswerScreen";
 
 export default function SessionRoute() {
-  return <SessionCheckScreen />;
+  return <AnswerScreen />;
 }

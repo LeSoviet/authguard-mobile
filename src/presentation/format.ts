@@ -100,13 +100,13 @@ export function fieldLabel(path: string): string {
 }
 
 const FIELD_LABELS: Record<string, string> = {
-  patient_ref: "Patient reference",
-  payer: "Payer",
+  patient_ref: "Patient",
+  payer: "Insurer",
   auth_number: "Authorization number",
   start_date: "Start date",
   end_date: "End date",
-  cpt_code: "Service code",
-  units_approved: "Approved units",
-  period: "How units are counted",
-  lines: "Service lines",
+  cpt_code: "Service",
+  units_approved: "Approved time (15-min blocks)",
+  period: "Counts as",
+  lines: "Services",
 };

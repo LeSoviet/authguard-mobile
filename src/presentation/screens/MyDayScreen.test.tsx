@@ -40,8 +40,8 @@ describe("MyDayScreen", () => {
       expect(screen.getByText("Tuesday 10 November 2026")).toBeOnTheScreen();
     });
     expect(screen.getByText("2 of 20 letter extractions used")).toBeOnTheScreen();
-    expect(screen.getByText("PT-1001")).toBeOnTheScreen();
-    expect(screen.getByText("PT-3001")).toBeOnTheScreen();
+    expect(screen.getByText("Patient PT-1001")).toBeOnTheScreen();
+    expect(screen.getByText("Patient PT-3001")).toBeOnTheScreen();
     expect(screen.getByText("Approve the letter")).toBeOnTheScreen();
   });
 
@@ -62,7 +62,7 @@ describe("MyDayScreen", () => {
     await renderScreen(gateway, store);
 
     await waitFor(() => {
-      expect(screen.getByText("Authorization")).toBeOnTheScreen();
+      expect(screen.getByText("Signed approval")).toBeOnTheScreen();
     });
     expect(screen.queryByText("Approve the letter")).toBeNull();
   });

@@ -12,7 +12,8 @@ import { Skeleton } from "@/presentation/components/Skeleton";
 import { Body, Label, Meta, Subtitle, Title } from "@/presentation/components/Text";
 import { UsageMeter } from "@/presentation/components/UsageMeter";
 import { useApp } from "@/presentation/composition/AppProvider";
-import { DEMO_CPT, DEMO_DATE, DEMO_PAYER, DEMO_REFS } from "@/domain/demo";
+import { DEMO_DATE, DEMO_PAYER, DEMO_REFS } from "@/domain/demo";
+import { serviceName } from "@/domain/services/serviceNames";
 import { formatDay, formatMinutes, formatShortDay } from "@/presentation/format";
 import { useTheme } from "@/presentation/theme/theme";
 import { radius, spacing } from "@/presentation/theme/tokens";
@@ -101,7 +102,7 @@ export function MyDayScreen() {
         <Card>
           <View style={styles.rowBetween}>
             <View style={styles.flex}>
-              <Label>Authorization</Label>
+              <Label>Signed approval</Label>
               <Subtitle>
                 {setup.patientRef} · {setup.payer}
               </Subtitle>
@@ -127,15 +128,15 @@ export function MyDayScreen() {
           return (
             <Card key={patient.ref}>
               <View style={styles.rowBetween}>
-                <Subtitle>{patient.ref}</Subtitle>
+                <Subtitle>Patient {patient.ref}</Subtitle>
                 <Badge
-                  label={hasAuthorization ? "Approved" : "Not set up"}
+                  label={hasAuthorization ? "Covered" : "No approval yet"}
                   tone={hasAuthorization ? "success" : "neutral"}
                   dot
                 />
               </View>
               <Meta>
-                {DEMO_PAYER} · CPT {DEMO_CPT}
+                {DEMO_PAYER} · {serviceName("97153")}
               </Meta>
               <View style={styles.actions}>
                 <Button

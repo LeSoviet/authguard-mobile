@@ -29,7 +29,7 @@ import { Card } from "@/presentation/components/Card";
 import { EmptyState } from "@/presentation/components/EmptyState";
 import { Screen } from "@/presentation/components/Screen";
 import { Skeleton } from "@/presentation/components/Skeleton";
-import { Body, Label, Meta, Subtitle, Title } from "@/presentation/components/Text";
+import { Body, Label, Meta, Title } from "@/presentation/components/Text";
 import { useApp } from "@/presentation/composition/AppProvider";
 import { formatDay, formatMinutes, formatUnits } from "@/presentation/format";
 import { outcomeColor, outcomeLabel, useTheme } from "@/presentation/theme/theme";
@@ -99,7 +99,7 @@ export function SessionCheckScreen() {
     <Screen
       title="Before the session"
       eyebrow={`${formatDay(DEMO_DATE)} · ${patientRef}`}
-      subtitle={`${DEMO_PAYER} · ${DEMO_CPT} · with ${DEMO_SUPERVISOR} and a signed note.`}
+      subtitle={`${DEMO_PAYER} · assumes a supervisor is present and the note is signed.`}
       onBack={() => router.back()}
     >
       {loading ? (
@@ -267,8 +267,9 @@ function DurationCard({
           {row.reasons.map((reason) => (
             <View key={`${reason.rule}-${reason.message}`} style={styles.reason}>
               <Body style={{ color }}>{reasonCopy(reason)}</Body>
-              <Subtitle style={{ color: theme.colors.foreground }}>{reason.rule}</Subtitle>
-              <Meta>{reason.message}</Meta>
+              <Meta>
+                Office detail: {reason.rule} · {reason.message}
+              </Meta>
             </View>
           ))}
         </View>

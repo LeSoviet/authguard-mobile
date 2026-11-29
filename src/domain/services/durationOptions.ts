@@ -27,8 +27,8 @@ export function longestAllowed(evaluations: DurationEvaluation[]): number | null
 }
 
 /**
- * "Find another day" is offered only when the API blamed the authorization
- * bucket (R3); other blocks are not solved by moving the session.
+ * "Find another day" is offered only when the approved time for this period is
+ * used up; other blocks are not solved by moving the session.
  */
 export function needsAnotherDay(row: CheckRowResult): boolean {
   return row.rules.includes("R3");

@@ -5,15 +5,15 @@ import type { RuleId, RuleReason } from "@/domain/entities/check";
  * technical detail; this table only translates the id, it never decides a rule.
  */
 export const RULE_COPY: Record<RuleId, string> = {
-  R0: "This session is too short to count as a billable unit.",
-  R1: "No approved authorization covers this patient on this date.",
-  R2: "The authorization covers this date but not this service code.",
-  R3: "The approved units for this period are already used up.",
-  R4: "This session would go over the payer's daily unit limit.",
-  R5: "This service needs a supervisor and a signed session note.",
-  R6: "The authorization ends soon. Plan the next sessions before it expires.",
-  R7: "At this pace the approved units will run out before the authorization ends.",
-  R8: "No payer rule is configured for this service, so default rounding was used.",
+  R0: "Too short to bill. Choose a longer session.",
+  R1: "No signed approval covers this patient on this date. The office needs to fix the authorization.",
+  R2: "This date is covered, but this service is not listed on the approval. Ask the office to add it.",
+  R3: "This week's approved time is already used up. Try a shorter session or another day.",
+  R4: "Over the insurer's daily limit. Try a shorter session.",
+  R5: "Needs a supervisor present and a signed note.",
+  R6: "The approval ends soon. Plan the next sessions with the office.",
+  R7: "At this pace the approved time runs out early. Check with the office.",
+  R8: "No insurer rule is loaded for this service, so default counting was used. Ask the office to review.",
 };
 
 /** Copy for one reason: known ids are translated, unknown ones keep the API text. */

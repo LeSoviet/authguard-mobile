@@ -42,8 +42,8 @@ const SECTIONS: Section[] = [
     body: "Records the supervisor and the signed note, runs the final check, and saves the session only when it is not blocked.",
   },
   {
-    title: "Rule codes",
-    body: "Every reason carries an R0-R8 code straight from the API, the same one the office sees on the web app.",
+    title: "Office codes",
+    body: "Each answer carries a small R0-R8 reference for the office. You only need the sentence above it.",
   },
 ];
 

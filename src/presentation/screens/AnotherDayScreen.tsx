@@ -37,7 +37,7 @@ type State =
   | { phase: "done"; row: CheckRowResult }
   | { phase: "failed"; error: Failure };
 
-/** Find another day: offered only when the API blamed the weekly bucket (R3). */
+/** Find another day: offered only when this week's approved time is used up. */
 export function AnotherDayScreen() {
   const theme = useTheme();
   const router = useRouter();
@@ -153,7 +153,7 @@ export function AnotherDayScreen() {
           <View style={styles.rowBetween}>
             <View style={styles.flex}>
               <Title>{formatMinutes(state.row.minutes)}</Title>
-              <Meta>{formatUnits(state.row.units)} as the API counted them</Meta>
+              <Meta>{formatUnits(state.row.units)}, counted in 15-min blocks</Meta>
             </View>
             <Badge
               label={outcomeLabel(state.row.result)}
@@ -176,7 +176,7 @@ export function AnotherDayScreen() {
                     {reasonCopy(reason)}
                   </Body>
                   <Meta>
-                    {reason.rule} · {reason.message}
+                    Office detail: {reason.rule} · {reason.message}
                   </Meta>
                 </View>
               ))}

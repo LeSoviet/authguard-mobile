@@ -24,7 +24,7 @@ import { Button } from "@/presentation/components/Button";
 import { Card } from "@/presentation/components/Card";
 import { Screen } from "@/presentation/components/Screen";
 import { SegmentedControl } from "@/presentation/components/SegmentedControl";
-import { Body, Label, Meta, Subtitle, Title } from "@/presentation/components/Text";
+import { Body, Label, Meta, Title } from "@/presentation/components/Text";
 import { TextField } from "@/presentation/components/TextField";
 import { useApp } from "@/presentation/composition/AppProvider";
 import { formatDay, formatMinutes, formatUnits } from "@/presentation/format";
@@ -129,14 +129,14 @@ export function CloseSessionScreen() {
           label="Supervisor reference"
           value={supervisor}
           onChangeText={setSupervisor}
-          placeholder="e.g. SUP-1"
-          description="97153 requires a supervisor."
+          placeholder="e.g. initials of the supervisor on duty"
+          description="Required by the insurer for this service."
         />
 
         <View style={styles.switchRow}>
           <View style={styles.flex}>
             <Label>Session note signed</Label>
-            <Meta>Required for 97153.</Meta>
+            <Meta>Required by the insurer.</Meta>
           </View>
           <Switch
             accessibilityLabel="Session note signed"
@@ -169,7 +169,7 @@ export function CloseSessionScreen() {
           <View style={styles.rowBetween}>
             <View style={styles.flex}>
               <Title>{formatMinutes(state.row.minutes)}</Title>
-              <Meta>{formatUnits(state.row.units)} as the API counted them</Meta>
+              <Meta>{formatUnits(state.row.units)}, counted in 15-min blocks</Meta>
             </View>
             <Badge
               label={outcomeLabel(state.row.result)}
@@ -190,11 +190,11 @@ export function CloseSessionScreen() {
             <View style={styles.section}>
               {state.row.reasons.map((reason) => (
                 <View key={`${reason.rule}-${reason.message}`}>
-                  <Subtitle style={{ color: outcomeColor(theme.colors, state.row.result) }}>
+                  <Body style={{ color: outcomeColor(theme.colors, state.row.result) }}>
                     {reasonCopy(reason)}
-                  </Subtitle>
+                  </Body>
                   <Meta>
-                    {reason.rule} · {reason.message}
+                    Office detail: {reason.rule} · {reason.message}
                   </Meta>
                 </View>
               ))}

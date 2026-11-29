@@ -21,6 +21,7 @@ import {
   type Evidence,
 } from "@/domain/entities/authorization";
 import { DEMO_DATE } from "@/domain/demo";
+import { serviceName } from "@/domain/services/serviceNames";
 import { approvalGate } from "@/domain/services/approvalGate";
 import { fieldLabel, formatDay } from "@/presentation/format";
 import { useTheme } from "@/presentation/theme/theme";
@@ -309,7 +310,7 @@ function DraftReview({ draft, ...props }: DraftReviewProps) {
             dot
           />
         </View>
-        <Meta>Each value includes its quote.</Meta>
+        <Meta>Each value includes its quote. Time is counted in 15-min blocks.</Meta>
       </Card>
 
       {SCALAR_PATHS.map((path) => (
@@ -330,7 +331,12 @@ function DraftReview({ draft, ...props }: DraftReviewProps) {
 
       {draft.lines.map((line, index) => (
         <View key={`line-${index}`} style={styles.section}>
-          <Title>Service line {index + 1}</Title>
+          <Title>
+            Service {index + 1}
+            {typeof line.cpt_code.value === "string" && line.cpt_code.value !== ""
+              ? ` · ${serviceName(line.cpt_code.value)}`
+              : null}
+          </Title>
           <EvidenceRow
             path={`lines[${index}].cpt_code`}
             evidence={line.cpt_code}
@@ -369,14 +375,14 @@ function DraftReview({ draft, ...props }: DraftReviewProps) {
             {line.period.value === null ? (
               <View style={styles.actions}>
                 <Button
-                  label="Per week"
+                  label="Per week (resets Monday)"
                   variant="secondary"
                   size="md"
                   loading={props.busy === `lines[${index}].period`}
                   onPress={() => props.onSavePeriod(index, "per_week")}
                 />
                 <Button
-                  label="Per authorization"
+                  label="Whole approval"
                   variant="secondary"
                   size="md"
                   loading={props.busy === `lines[${index}].period`}
@@ -385,7 +391,9 @@ function DraftReview({ draft, ...props }: DraftReviewProps) {
               </View>
             ) : (
               <Subtitle>
-                {asPeriod(line.period.value) === "per_auth" ? "Per authorization" : "Per week"}
+                {asPeriod(line.period.value) === "per_auth"
+                  ? "Whole approval (one shared bucket)"
+                  : "Per week (resets Monday)"}
               </Subtitle>
             )}
             {line.period.quote === null ? null : (
